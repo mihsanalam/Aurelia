@@ -16,6 +16,10 @@
 
 ![Aurélia homepage](screenshots/homepage.png)
 
+### Collection — an e-commerce product showcase
+
+![Aurélia mobile product grid](screenshots/product-grid-mobile.png)
+
 ### Product — gallery, details, and add-to-bag actions
 
 ![Aurélia product detail page](screenshots/product-page.png)
@@ -42,6 +46,7 @@ The brand, catalogue, prices, atelier information, and checkout confirmation are
 - Multi-step delivery, demo payment, and order-review checkout flow.
 - Bag contents stored in browser local storage.
 - Motion and scroll reveals powered by GSAP, with reduced-motion preferences respected.
+- E-commerce product grid with badges, prices, wishlist controls, image links, and quick-add actions.
 
 ## Run locally
 
