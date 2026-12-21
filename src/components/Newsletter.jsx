@@ -5,9 +5,11 @@ export default function Newsletter() {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
 
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
   const submit = (event) => {
     event.preventDefault()
-    if (!email.trim()) return
+    if (!email.trim() || !EMAIL_REGEX.test(email)) return
     setSent(true)
     setEmail('')
   }
