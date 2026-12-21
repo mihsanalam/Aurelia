@@ -89,11 +89,13 @@ export default function App() {
       ) : (
         <HomePage />
       )}
-      {scrolled && (
-        <button className="scroll-top" onClick={scrollToTop} aria-label="Scroll to top">
-          ↑ Top
-        </button>
-      )}
+      <button
+        className={`scroll-top${scrolled ? ' is-visible' : ''}`}
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+      >
+        ↑ Top
+      </button>
     </CartProvider>
   )
 }
