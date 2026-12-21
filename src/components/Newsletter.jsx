@@ -4,14 +4,19 @@ import { ArrowRight } from './Icons.jsx'
 export default function Newsletter() {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
   const submit = (event) => {
     event.preventDefault()
     if (!email.trim() || !EMAIL_REGEX.test(email)) return
-    setSent(true)
-    setEmail('')
+    setSubmitting(true)
+    window.setTimeout(() => {
+      setSubmitting(false)
+      setSent(true)
+      setEmail('')
+    }, 600)
   }
 
   return (
@@ -35,9 +40,13 @@ export default function Newsletter() {
               placeholder="Your email address"
               required
             />
-            <button className="btn btn-brass" type="submit">
-              {sent ? 'Subscribed' : 'Subscribe'}
-              {!sent && <ArrowRight size={15} />}
+            <button
+              className="btn btn-brass"
+              type="submit"
+              disabled={sent || submitting}
+            >
+              {submitting ? 'Subscribing...' : sent ? 'Subscribed' : 'Subscribe'}
+              {!sent && !submitting && <ArrowRight size={15} />}
             </button>
           </form>
           <p className="newsletter-note" role="status" aria-live="polite">
