@@ -37,7 +37,12 @@ export const goTo = (href) => {
     return
   }
   pendingHash = null
-  window.history.pushState({}, '', href)
+  const nextPath = href.split('#')[0] || '/'
+  if (nextPath === window.location.pathname) {
+    window.history.replaceState({}, '', href)
+  } else {
+    window.history.pushState({}, '', href)
+  }
   window.scrollTo(0, 0)
   emit()
 }
