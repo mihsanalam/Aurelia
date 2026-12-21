@@ -9,8 +9,24 @@ export default function Products() {
   const [active, setActive] = useState(0)
   const mediaRef = useRef(null)
   const copyRef = useRef(null)
+  const listRef = useRef(null)
   const mountedRef = useRef(false)
   const piece = products[active]
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === 'ArrowRight') {
+        setActive((current) => (current + 1) % products.length)
+      }
+      if (event.key === 'ArrowLeft') {
+        setActive((current) => (current - 1 + products.length) % products.length)
+      }
+    }
+    const el = listRef.current
+    if (!el) return
+    el.addEventListener('keydown', onKey)
+    return () => el.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     if (!mountedRef.current) {
@@ -70,7 +86,14 @@ export default function Products() {
             </div>
           </article>
 
-          <div className="piece-list" role="list" data-reveal-item>
+          <div
+            className="piece-list"
+            role="list"
+            data-reveal-item
+            ref={listRef}
+            tabIndex={0}
+            aria-label="Choose a piece from the collection"
+          >
             {products.map((product, index) => (
               <button
                 type="button"
