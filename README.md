@@ -43,6 +43,16 @@ The brand, catalogue, prices, atelier information, and checkout confirmation are
 - Bag contents stored in browser local storage.
 - Motion and scroll reveals powered by GSAP, with reduced-motion preferences respected.
 
+## How to order
+
+1. Browse the collection and choose a piece.
+2. Select the quantity and add it to your bag.
+3. Review your bag and proceed to checkout.
+4. Enter delivery and payment details — this is a demo, so no real payment is processed.
+5. Confirm your order and keep the order number for your records.
+
+All prices are fictional and the checkout does not place a real order.
+
 ## Run locally
 
 **Requirements:** Node.js 18+ and npm.
