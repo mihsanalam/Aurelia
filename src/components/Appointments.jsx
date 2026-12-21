@@ -1,7 +1,33 @@
+import { useState } from 'react'
 import { ArrowRight, Diamond } from './Icons.jsx'
 import { appointmentSteps, photo } from '../data.js'
 
 export default function Appointments() {
+  const [booked, setBooked] = useState(false)
+
+  if (booked) {
+    return (
+      <section className="section appointments" id="appointments">
+        <div className="container appointments-grid">
+          <div className="appointments-copy" data-reveal-group>
+            <h2 className="display" data-reveal-item>Appointment booked.</h2>
+            <p className="appointments-lead" data-reveal-item>
+              Thank you. We will confirm your Paris atelier fitting within
+              one working day.
+            </p>
+            <button
+              className="btn btn-outline"
+              onClick={() => setBooked(false)}
+              data-reveal-item
+            >
+              Book another
+            </button>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="section appointments" id="appointments">
       <div className="container appointments-grid">
@@ -32,6 +58,7 @@ export default function Appointments() {
             <a
               className="btn btn-brass"
               href="mailto:atelier@aurelia.example?subject=Atelier%20appointment"
+              onClick={() => setBooked(true)}
             >
               Book an appointment
               <ArrowRight size={15} />
