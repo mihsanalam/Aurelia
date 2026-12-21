@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState, useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -63,9 +63,19 @@ function HomePage() {
 
 export default function App() {
   const path = useRoute()
+  const [scrolled, setScrolled] = useState(false)
 
   const productMatch = path.match(/^\/product\/(.+)$/)
   const product = productMatch ? findProduct(productMatch[1]) : null
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 300)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <CartProvider>
@@ -78,6 +88,11 @@ export default function App() {
         <><ProductPage product={product} /><Footer /></>
       ) : (
         <HomePage />
+      )}
+      {scrolled && (
+        <button className="scroll-top" onClick={scrollToTop} aria-label="Scroll to top">
+          ↑ Top
+        </button>
       )}
     </CartProvider>
   )
