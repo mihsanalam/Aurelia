@@ -32,7 +32,7 @@
 
 Aurélia is a front-end design and interaction demo for a fictional Paris fine-jewellery maison. Its forest-green, brass, and porcelain palette frames an editorial collection experience, while product details, a persistent local bag, and a multi-step checkout provide an end-to-end storefront prototype.
 
-The brand, catalogue, prices, atelier information, and checkout confirmation are fictional. The checkout is for demonstration only; it does not connect to a payment provider, place a real order, or transmit card details. Product photography is loaded from Unsplash.
+The brand, catalogue, prices, atelier information, and checkout confirmation are fictional. The checkout is for demonstration only; it does not connect to a payment provider, place a real order, or transmit card details. Jewellery photography is bundled locally from Pexels; review the [Pexels license](https://www.pexels.com/license/) before reusing the images.
 
 ## Highlights
 

@@ -1,19 +1,18 @@
-const img = (id, w = 900) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
+const img = (id, w = 900) => `/images/jewellery-${id}.jpg`
 
 export const PHOTOS = {
-  bangle: '1611591437281-460bfbe1220a',
-  ring: '1605100804763-247f67b3557e',
-  crescent: '1599643478518-a784e5dc4c8f',
-  pearl: '1515562141207-7a88fb7ce338',
-  hoops: '1617038220319-276d3cfab638',
-  hands: '1596944924616-7b38e7cfac36',
-  modelLayers: '1611652022419-a9419f74343d',
-  sapphire: '1535632066927-ab7c9ab60908',
-  modelPendant: '1611085583191-a3b181a88401',
-  bracelet: '1573408301185-9146fe634ad0',
-  goldSet: '1601121141461-9d6647bca1ed',
-  bands: '1627293509201-cd0c780043e6',
+  bangle: '12',
+  ring: '1',
+  crescent: '2',
+  pearl: '3',
+  hoops: '4',
+  hands: '5',
+  modelLayers: '6',
+  sapphire: '7',
+  modelPendant: '8',
+  bracelet: '9',
+  goldSet: '10',
+  bands: '11',
 }
 
 export const photo = (key, w) => img(PHOTOS[key], w)
