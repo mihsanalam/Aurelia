@@ -10,6 +10,7 @@ export default function CheckoutPage() {
   const { lines, subtotal, clear } = useCart()
   const [step, setStep] = useState(0)
   const [placed, setPlaced] = useState(false)
+  const [orderNumber, setOrderNumber] = useState('')
   const [form, setForm] = useState({
     firstName: '', lastName: '', email: '', phone: '',
     address: '', city: '', postcode: '', country: 'France',
@@ -23,6 +24,7 @@ export default function CheckoutPage() {
 
   const handlePlace = () => {
     clear()
+    setOrderNumber('AE-' + Math.floor(100000 + Math.random() * 900000))
     setPlaced(true)
   }
 
@@ -33,6 +35,7 @@ export default function CheckoutPage() {
           <div className="checkout-success">
             <div className="checkout-success-icon"><Check size={32} /></div>
             <h1 className="display">Order confirmed</h1>
+            <p className="checkout-order-number">Order #{orderNumber}</p>
             <p>Thank you for your order. A confirmation has been sent to <strong>{form.email || 'your email'}</strong>.</p>
             <p className="checkout-success-sub">Your pieces will be hand-wrapped and dispatched within 2–3 working days from our Paris atelier.</p>
             <button className="btn btn-brass" onClick={() => goTo('/')}>Back to home</button>
