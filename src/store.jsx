@@ -39,6 +39,7 @@ export function CartProvider({ children }) {
 
     const count = lines.reduce((sum, line) => sum + line.qty, 0)
     const subtotal = lines.reduce((sum, line) => sum + line.total, 0)
+    const isEmpty = count === 0
 
     const add = (slug, qty = 1) => {
       setItems((current) => {
@@ -65,7 +66,7 @@ export function CartProvider({ children }) {
 
     const clear = () => setItems([])
 
-    return { items, lines, count, subtotal, add, setQty, remove, clear }
+    return { items, lines, count, subtotal, isEmpty, add, setQty, remove, clear }
   }, [items])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
