@@ -11,8 +11,14 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+.env.local
+.env.*.local
 .DS_Store
 Thumbs.db
+
+# Merge conflict leftovers
+*.orig
+*.rej
 
 # Agent/tool working directories (keep these out of the public repository)
 agent/
