@@ -41,6 +41,9 @@ The brand, catalogue, prices, atelier information, and checkout confirmation are
 - Shopping bag with quantity controls, item removal, calculated totals, and free-shipping threshold.
 - Multi-step delivery, demo payment, and order-review checkout flow.
 - Bag contents stored in browser local storage.
+- Quantity selector and free-shipping progress on product and cart pages.
+- Keyboard navigation for the collection carousel.
+- Order confirmation with an order number on checkout.
 - Motion and scroll reveals powered by GSAP, with reduced-motion preferences respected.
 
 ## How to order
