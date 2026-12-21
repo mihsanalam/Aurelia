@@ -184,6 +184,25 @@ export const products = [
     image: photo('bracelet', 900),
     alt: 'Diamond bangle bracelet on a black surface',
   },
+  {
+    slug: 'aurore-diamond-bracelet',
+    name: 'Aurore Diamond Bracelet',
+    category: 'Bracelets',
+    price: '$1,750',
+    priceValue: 1750,
+    note: 'New',
+    description:
+      'A single row of graduating brilliant-cut diamonds in 18k yellow gold, secured with a concealed clasp. Designed to be worn alone or stacked.',
+    details: [
+      'Graduating brilliant-cut diamonds',
+      'Recycled 18k yellow gold',
+      'Concealed box clasp',
+      'Available in three lengths',
+    ],
+    gallery: [photo('bracelet', 1200), photo('modelLayers', 1100), photo('hands', 1100)],
+    image: photo('bracelet', 900),
+    alt: 'Aurore diamond bracelet on a wrist',
+  },
 ]
 
 export const findProduct = (slug) => products.find((product) => product.slug === slug)
