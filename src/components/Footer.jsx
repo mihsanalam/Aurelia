@@ -24,6 +24,7 @@ const columns = [
 ]
 
 export default function Footer() {
+  const year = new Date().getFullYear()
   return (
     <footer className="footer">
       <div className="container">
@@ -85,7 +86,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 Aurélia. All rights reserved.</p>
+          <p>© {year} Aurélia. All rights reserved.</p>
           <p className="footer-legal">
             <a href="#top">Privacy</a>
             <a href="#top">Terms</a>
