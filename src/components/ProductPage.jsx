@@ -7,9 +7,10 @@ export default function ProductPage({ product }) {
   const { add } = useCart()
   const [activeImg, setActiveImg] = useState(0)
   const [added, setAdded] = useState(false)
+  const [qty, setQty] = useState(1)
 
   const handleAdd = () => {
-    add(product.slug)
+    add(product.slug, qty)
     setAdded(true)
     setTimeout(() => setAdded(false), 2000)
   }
@@ -65,6 +66,27 @@ export default function ProductPage({ product }) {
             </ul>
 
             <div className="product-actions">
+              <div className="product-qty">
+                <button
+                  type="button"
+                  className="qty-btn"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  disabled={qty <= 1}
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <span className="qty-val">{qty}</span>
+                <button
+                  type="button"
+                  className="qty-btn"
+                  onClick={() => setQty((q) => Math.min(9, q + 1))}
+                  disabled={qty >= 9}
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
               <button
                 className={`btn ${added ? 'btn-dark' : 'btn-brass'} product-add-btn`}
                 onClick={handleAdd}
@@ -77,7 +99,7 @@ export default function ProductPage({ product }) {
               </button>
               <button
                 className="btn btn-outline-dark"
-                onClick={() => { add(product.slug); goTo('/cart') }}
+                onClick={() => { add(product.slug, qty); goTo('/cart') }}
               >
                 Buy now <ArrowRight size={16} />
               </button>
