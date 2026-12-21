@@ -23,6 +23,7 @@ export default function CartPage() {
   }
 
   const shipping = subtotal >= 500 ? 0 : 25
+  const shippingGap = subtotal >= 500 ? 0 : 500 - subtotal
   const total = subtotal + shipping
 
   return (
@@ -94,6 +95,12 @@ export default function CartPage() {
                 <div className="cart-shipping-note">
                   <dt></dt>
                   <dd>Free shipping on orders over $500</dd>
+                </div>
+              )}
+              {shipping > 0 && (
+                <div className="cart-shipping-progress">
+                  <dt></dt>
+                  <dd>Add {formatPrice(shippingGap)} more for free shipping</dd>
                 </div>
               )}
             </dl>
