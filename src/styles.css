@@ -1953,6 +1953,12 @@ h3 {
   color: var(--brass-deep);
 }
 
+.cart-shipping-progress dd {
+  font-size: 12px;
+  color: var(--brass-deep);
+  font-weight: 600;
+}
+
 .cart-total {
   display: flex;
   justify-content: space-between;
